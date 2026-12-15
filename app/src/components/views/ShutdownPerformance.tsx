@@ -83,7 +83,8 @@ export default function ShutdownPerformance() {
                   {item.kpiRows.length} KPI{item.kpiRows.length === 1 ? '' : 's'} · {item.canvas.length} highlight block{item.canvas.length === 1 ? '' : 's'}
                 </span>
               </div>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, marginTop: 10 }}>
+              <div className="tbl-wrap">
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, marginTop: 10, minWidth: 520 }}>
                 <thead>
                   <tr style={{ background: '#f5f8fb', textAlign: 'left' }}>
                     <th style={{ padding: '6px 10px', fontWeight: 700, color: '#7c8a99' }}>KPI</th>
@@ -106,6 +107,7 @@ export default function ShutdownPerformance() {
                   ))}
                 </tbody>
               </table>
+              </div>
               <div style={{ display: 'flex', gap: 6, marginTop: 12, borderTop: '1px solid #f0f2f5', paddingTop: 10 }}>
                 <button onClick={() => openEdit(i, item)} style={{ border: '1px solid #cfd7e0', background: '#fff', borderRadius: 6, padding: '5px 12px', fontSize: 12, fontWeight: 600 }}>
                   Edit

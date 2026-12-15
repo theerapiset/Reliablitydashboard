@@ -44,14 +44,20 @@ function ActiveView() {
 }
 
 function Shell() {
-  const { presentOpen, setPresentOpen } = useUI();
+  const { presentOpen, setPresentOpen, mobileNavOpen, setMobileNavOpen } = useUI();
   const presentSlides = usePresentSlides();
   return (
     <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
       <Sidebar />
+      {mobileNavOpen && (
+        <div
+          onClick={() => setMobileNavOpen(false)}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,.4)', zIndex: 45 }}
+        />
+      )}
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, background: '#eef1f5' }}>
         <Header />
-        <div style={{ flex: 1, overflowY: 'auto', padding: '24px 26px 60px' }}>
+        <div className="view-pad" style={{ flex: 1, overflowY: 'auto', padding: '24px 26px 60px' }}>
           <ActiveView />
         </div>
       </main>

@@ -26,7 +26,7 @@ export default function CostSaving() {
 
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14, marginBottom: 16 }}>
+      <div className="rg" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14, marginBottom: 16 }}>
         <div style={{ ...statCard, borderTop: `3px solid ${colors.green}` }}>
           <div style={{ fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1.2, color: '#7c8a99', textTransform: 'uppercase' }}>Release saving · IL4</div>
           <div style={{ fontSize: 34, fontWeight: 800, color: colors.green, marginTop: 4 }}>
@@ -62,8 +62,8 @@ export default function CostSaving() {
         </EditGate>
       </div>
 
-      <div style={{ background: '#fff', border: `1px solid ${colors.cardBorder}`, borderRadius: 11, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+      <div className="tbl-wrap" style={{ background: '#fff', border: `1px solid ${colors.cardBorder}`, borderRadius: 11, overflow: 'hidden' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 760 }}>
           <thead>
             <tr style={{ background: colors.navy, color: '#fff', textAlign: 'left' }}>
               <th style={th}>Project</th>

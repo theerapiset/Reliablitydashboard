@@ -169,7 +169,7 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14 }}>
+      <div className="rg" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 14 }}>
         <div
           style={{ cursor: 'pointer' }}
           onMouseEnter={(e) => showTip(<EventListTooltip title="Recordable incidents" total={String(recordableCount)} rows={recordableRows} />, e.clientX, e.clientY)}
@@ -231,7 +231,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 14 }}>
+      <div className="rg" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 14 }}>
         <div style={{ ...card, background: colors.blueBg, padding: '16px 18px 10px' }}>
           <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>CTA Shutdown hour</div>
           <BarLineChart entries={ctaEsdEvents} />
@@ -242,7 +242,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr 1fr', gap: 14, marginTop: 14 }}>
+      <div className="rg" style={{ display: 'grid', gridTemplateColumns: '1.1fr 1fr 1fr', gap: 14, marginTop: 14 }}>
         <div style={{ ...card, padding: '16px 18px' }}>
           <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 12 }}>Maintenance cost · YTD</div>
           <div style={{ display: 'flex', gap: 22 }}>

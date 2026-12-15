@@ -105,8 +105,8 @@ export default function Safety() {
           + Add log
         </button>
       </div>
-      <div style={{ background: '#fff', border: `1px solid ${colors.cardBorder}`, borderRadius: 11, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+      <div className="tbl-wrap" style={{ background: '#fff', border: `1px solid ${colors.cardBorder}`, borderRadius: 11, overflow: 'hidden' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 700 }}>
           <thead>
             <tr style={{ background: colors.navy, color: '#fff', textAlign: 'left' }}>
               <th style={{ ...th, width: 140 }}>Date</th>

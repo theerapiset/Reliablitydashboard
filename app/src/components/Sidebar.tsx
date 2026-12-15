@@ -11,7 +11,7 @@ interface NavItem {
 }
 
 export default function Sidebar() {
-  const { view, setView } = useUI();
+  const { view, setView, mobileNavOpen } = useUI();
   const { store, year } = useStore();
   const concernCount = year.concern.filter((c) => c.month === store.activeMonth).length;
   const shutdownPerfCount = (year.shutdownPerf || []).filter((p) => p.month === store.activeMonth).length;
@@ -33,6 +33,7 @@ export default function Sidebar() {
 
   return (
     <aside
+      className={`app-sidebar${mobileNavOpen ? ' open' : ''}`}
       style={{
         width: 236,
         flex: 'none',

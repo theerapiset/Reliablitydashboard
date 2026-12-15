@@ -66,7 +66,7 @@ export default function ShutdownActivities() {
                 </button>
               )}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 12 }}>
+            <div className="rg" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 12 }}>
               <div style={{ background: '#f5f8fb', borderRadius: 9, padding: '11px 13px' }}>
                 <div style={label}>Period</div>
                 <div style={{ display: 'flex', gap: 5, alignItems: 'center', marginTop: 5 }}>
@@ -116,7 +116,8 @@ export default function ShutdownActivities() {
                 + Add work
               </button>
             </div>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+            <div className="tbl-wrap">
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 560 }}>
               <thead>
                 <tr style={{ background: colors.navy, color: '#fff', textAlign: 'left' }}>
                   <th style={{ padding: '8px 12px', fontWeight: 600 }}>Equipment</th>
@@ -152,6 +153,7 @@ export default function ShutdownActivities() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         ))}
       </div>

@@ -41,7 +41,7 @@ export default function Reliability() {
 
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14, marginBottom: 16 }}>
+      <div className="rg" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 14, marginBottom: 16 }}>
         <div style={{ ...statCard, borderTop: `3px solid ${unplannedOver ? colors.danger : colors.blue}` }}>
           <div style={{ fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1.2, color: '#7c8a99', textTransform: 'uppercase' }}>Unplanned downtime</div>
           <div style={{ fontSize: 34, fontWeight: 800, color: unplannedOver ? colors.danger : colors.blue, marginTop: 4 }}>
@@ -88,8 +88,8 @@ export default function Reliability() {
         </EditGate>
       </div>
 
-      <div style={{ background: '#fff', border: `1px solid ${colors.cardBorder}`, borderRadius: 11, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+      <div className="tbl-wrap" style={{ background: '#fff', border: `1px solid ${colors.cardBorder}`, borderRadius: 11, overflow: 'hidden' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 900 }}>
           <thead>
             <tr style={{ background: colors.navy, color: '#fff', textAlign: 'left' }}>
               <th style={{ ...th, width: 56 }}>Mth</th>

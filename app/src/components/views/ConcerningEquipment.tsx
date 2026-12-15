@@ -102,7 +102,7 @@ export default function ConcerningEquipment() {
         </EditGate>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+      <div className="rg" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
         {cards.map((c) => {
           const i = year.concern.indexOf(c);
           const sc = statusColors(c.status);

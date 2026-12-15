@@ -37,7 +37,7 @@ const SYNC_LABEL: Record<string, { label: string; color: string; dot: string }> 
 };
 
 export default function Header() {
-  const { view, setView, setPresentOpen } = useUI();
+  const { view, setView, setPresentOpen, mobileNavOpen, setMobileNavOpen } = useUI();
   const { store, year, setStore, syncStatus } = useStore();
   const { isAdmin } = useAuth();
   const sync = SYNC_LABEL[syncStatus];
@@ -92,11 +92,22 @@ export default function Header() {
         gap: 18,
       }}
     >
+      <button
+        className="hamburger-btn"
+        onClick={() => setMobileNavOpen(!mobileNavOpen)}
+        aria-label="Menu"
+        style={{
+          display: 'none', width: 36, height: 36, flex: 'none', border: '1px solid #cfd7e0', borderRadius: 7,
+          background: '#fff', alignItems: 'center', justifyContent: 'center', fontSize: 16,
+        }}
+      >
+        ☰
+      </button>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontWeight: 700, fontSize: 17, letterSpacing: -0.2 }}>{title}</div>
         <div style={{ fontSize: 12, color: colors.muted, marginTop: 1 }}>{subFull}</div>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span
           title="ทุกคนที่เปิดแอปนี้เห็นข้อมูลชุดเดียวกันจากเซิร์ฟเวอร์กลาง"
           style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: sync.color, marginRight: 4 }}
@@ -104,7 +115,7 @@ export default function Header() {
           <span style={{ width: 7, height: 7, borderRadius: '50%', background: sync.dot, flex: 'none' }} />
           {sync.label}
         </span>
-        <span style={{ fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1, color: '#8a97a6', textTransform: 'uppercase' }}>
+        <span className="desktop-only" style={{ fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1, color: '#8a97a6', textTransform: 'uppercase' }}>
           Period
         </span>
         <select value={store.activeMonth} onChange={(e) => onMonth(e.target.value as MonthName)} style={selectStyle}>
@@ -125,6 +136,7 @@ export default function Header() {
           <button
             onClick={startNewYear}
             title="Start a new reporting year — fresh empty dashboard. Previous years stay saved."
+            className="desktop-only"
             style={{
               height: 36, border: '1px dashed #b6c0cc', borderRadius: 7, padding: '0 12px', background: '#fff',
               color: '#46566a', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 5, fontSize: 13,
@@ -136,6 +148,7 @@ export default function Header() {
         <button
           onClick={() => exportYearToExcel(year, store.activeYear)}
           title={`Download all ${store.activeYear} data as Excel (Safety, Reliability, Cost, Maintenance)`}
+          className="desktop-only"
           style={{
             height: 36, border: '1px solid #cfd7e0', borderRadius: 7, padding: '0 14px', background: '#fff',
             color: colors.ink, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7,
@@ -145,6 +158,7 @@ export default function Header() {
         </button>
         <button
           onClick={() => setView('slides')}
+          className="desktop-only"
           style={{
             height: 36, border: 'none', borderRadius: 7, padding: '0 16px', background: colors.green,
             color: '#fff', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7,
@@ -155,6 +169,7 @@ export default function Header() {
         </button>
         <button
           onClick={() => setPresentOpen(true)}
+          className="desktop-only"
           style={{
             height: 36, border: 'none', borderRadius: 7, padding: '0 16px', background: colors.navy,
             color: '#fff', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7,

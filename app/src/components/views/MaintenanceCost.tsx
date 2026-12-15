@@ -34,7 +34,7 @@ export default function MaintenanceCost() {
   return (
     <EditGate>
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
+      <div className="rg" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
         <div style={{ ...card, padding: '16px 18px', borderTop: `3px solid ${colors.blue}` }}>
           <div style={{ fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1.2, color: '#7c8a99', textTransform: 'uppercase' }}>Daily MN cost · YTD (MB)</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 8 }}>
@@ -81,10 +81,11 @@ export default function MaintenanceCost() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 14 }}>
+      <div className="rg" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: 14 }}>
         <div style={{ ...card, padding: '16px 18px' }}>
           <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 10 }}>Daily maintenance cost by plant · MB</div>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+          <div className="tbl-wrap">
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13, minWidth: 420 }}>
             <thead>
               <tr style={{ textAlign: 'left', color: '#7c8a99', fontFamily: fonts.mono, fontSize: 10, textTransform: 'uppercase' }}>
                 <th style={{ padding: '6px 4px' }}>Plant</th>
@@ -121,6 +122,7 @@ export default function MaintenanceCost() {
               </tr>
             </tbody>
           </table>
+          </div>
           <div style={{ fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1, color: '#7c8a99', textTransform: 'uppercase', marginTop: 14 }}>Major highlight</div>
           <textarea
             value={m.majorHighlight} onChange={(e) => onMaintField('majorHighlight', e.target.value)} rows={7}
@@ -131,7 +133,7 @@ export default function MaintenanceCost() {
         <div style={{ ...card, padding: '16px 18px' }}>
           <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 8 }}>Shutdown cost — plan vs actual · MB</div>
           <GroupedBarChart rows={m.shutdownCost} />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8, marginTop: 12 }}>
+          <div className="rg" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 8, marginTop: 12 }}>
             {m.shutdownCost.map((r, i) => (
               <div key={i} style={{ border: '1px solid #eef1f5', borderRadius: 8, padding: '7px 9px' }}>
                 <div style={{ fontFamily: fonts.mono, fontSize: 11, fontWeight: 700, color: '#46566a' }}>{r.event}</div>
